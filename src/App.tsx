@@ -38,7 +38,7 @@ const guide = guideJson as GuideData;
 function isDetailsRoute(): boolean {
   if (typeof window === 'undefined') return false;
   return (
-    window.location.pathname === '/rincian' ||
+    window.location.pathname.endsWith('/rincian') ||
     window.location.hash === '#/rincian'
   );
 }
