@@ -1,0 +1,107 @@
+[
+  {
+    "id": "kec-sukajadi",
+    "name": "Kec. Sukajadi (Contoh)",
+    "city": "Kota Contoh",
+    "center": { "lat": -6.8895, "lng": 107.5931 },
+    "costsPerPlant": {
+      "B0M0": 3250,
+      "B0M1": 3600,
+      "B0M2": 2650,
+      "B1M0": 2950,
+      "B1M1": 3300,
+      "B1M2": 2350,
+      "B2M0": 2650,
+      "B2M1": 3000,
+      "B2M2": 2050,
+      "B3M0": 2350,
+      "B3M1": 2700,
+      "B3M2": 1750
+    },
+    "isDummy": true
+  },
+  {
+    "id": "kec-coblong",
+    "name": "Kec. Coblong (Contoh)",
+    "city": "Kota Contoh",
+    "center": { "lat": -6.8842, "lng": 107.6145 },
+    "costsPerPlant": {
+      "B0M0": 3400,
+      "B0M1": 3750,
+      "B0M2": 2800,
+      "B1M0": 3050,
+      "B1M1": 3400,
+      "B1M2": 2450,
+      "B2M0": 2700,
+      "B2M1": 3050,
+      "B2M2": 2150,
+      "B3M0": 2400,
+      "B3M1": 2750,
+      "B3M2": 1850
+    },
+    "isDummy": true
+  },
+  {
+    "id": "kec-cicendo",
+    "name": "Kec. Cicendo (Contoh)",
+    "city": "Kota Contoh",
+    "center": { "lat": -6.9041, "lng": 107.5892 },
+    "costsPerPlant": {
+      "B0M0": 3150,
+      "B0M1": 3500,
+      "B0M2": 2550,
+      "B1M0": 2850,
+      "B1M1": 3200,
+      "B1M2": 2250,
+      "B2M0": 2550,
+      "B2M1": 2900,
+      "B2M2": 1950,
+      "B3M0": 2250,
+      "B3M1": 2600,
+      "B3M2": 1650
+    },
+    "isDummy": true
+  },
+  {
+    "id": "kec-buahbatu",
+    "name": "Kec. Buahbatu (Contoh)",
+    "city": "Kota Contoh",
+    "center": { "lat": -6.9498, "lng": 107.6416 },
+    "costsPerPlant": {
+      "B0M0": 3300,
+      "B0M1": 3650,
+      "B0M2": 2700,
+      "B1M0": 2980,
+      "B1M1": 3330,
+      "B1M2": 2380,
+      "B2M0": 2680,
+      "B2M1": 3030,
+      "B2M2": 2080,
+      "B3M0": 2380,
+      "B3M1": 2730,
+      "B3M2": 1780
+    },
+    "isDummy": true
+  },
+  {
+    "id": "kec-antapani",
+    "name": "Kec. Antapani (Contoh)",
+    "city": "Kota Contoh",
+    "center": { "lat": -6.9158, "lng": 107.6597 },
+    "costsPerPlant": {
+      "B0M0": 3350,
+      "B0M1": 3700,
+      "B0M2": 2750,
+      "B1M0": 3000,
+      "B1M1": 3350,
+      "B1M2": 2400,
+      "B2M0": 2700,
+      "B2M1": 3050,
+      "B2M2": 2100,
+      "B3M0": 2400,
+      "B3M1": 2750,
+      "B3M2": 1800
+    },
+    "isDummy": true
+  }
+]

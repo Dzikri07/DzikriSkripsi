@@ -1,0 +1,41 @@
+{
+  "biaya": {
+    "key": "biaya",
+    "label": "Fokus Biaya (Murah)",
+    "description": "Bobot BWM memprioritaskan biaya bahan per tanaman paling hemat dengan tetap menjaga pertumbuhan dasar.",
+    "weights": {
+      "C1": 0.45,
+      "C2": 0.12,
+      "C3": 0.13,
+      "C4": 0.10,
+      "C5": 0.20
+    },
+    "isDummy": true
+  },
+  "pertumbuhan": {
+    "key": "pertumbuhan",
+    "label": "Fokus Pertumbuhan (Terbaik)",
+    "description": "Bobot BWM memprioritaskan hasil pertumbuhan tanaman terbaik (bobot basah, daun, tinggi, akar) tanpa mempertimbangkan harga.",
+    "weights": {
+      "C1": 0.00,
+      "C2": 0.22,
+      "C3": 0.24,
+      "C4": 0.16,
+      "C5": 0.38
+    },
+    "isDummy": true
+  },
+  "seimbang": {
+    "key": "seimbang",
+    "label": "Fokus Seimbang (Terdekat)",
+    "description": "Bobot BWM seimbang antara efisiensi biaya dan hasil pertumbuhan sawi samhong.",
+    "weights": {
+      "C1": 0.25,
+      "C2": 0.18,
+      "C3": 0.19,
+      "C4": 0.13,
+      "C5": 0.25
+    },
+    "isDummy": true
+  }
+}

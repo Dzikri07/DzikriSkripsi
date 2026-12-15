@@ -1,0 +1,231 @@
+[
+  {
+    "id": "B0M0",
+    "nutrientCode": "B0",
+    "nutrientName": "AB Mix 100%",
+    "mediaCode": "M0",
+    "mediaName": "Rockwool",
+    "label": "AB Mix 100% + Rockwool",
+    "heightCm": 24.8,
+    "leafCount": 11.4,
+    "rootLengthCm": 19.2,
+    "freshWeightG": 96.5,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 18, "unit": "ml", "category": "nutrisi" },
+      { "id": "rockwool", "name": "Rockwool dadu", "amountPerPlant": 1, "unit": "potong", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B0M1",
+    "nutrientCode": "B0",
+    "nutrientName": "AB Mix 100%",
+    "mediaCode": "M1",
+    "mediaName": "Akar pakis + hidroton",
+    "label": "AB Mix 100% + Akar pakis & hidroton",
+    "heightCm": 23.4,
+    "leafCount": 10.8,
+    "rootLengthCm": 20.6,
+    "freshWeightG": 91.0,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 18, "unit": "ml", "category": "nutrisi" },
+      { "id": "pakis", "name": "Akar pakis cacah", "amountPerPlant": 15, "unit": "gram", "category": "media" },
+      { "id": "hidroton", "name": "Hidroton", "amountPerPlant": 35, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B0M2",
+    "nutrientCode": "B0",
+    "nutrientName": "AB Mix 100%",
+    "mediaCode": "M2",
+    "mediaName": "Arang sekam",
+    "label": "AB Mix 100% + Arang sekam",
+    "heightCm": 22.6,
+    "leafCount": 10.2,
+    "rootLengthCm": 18.4,
+    "freshWeightG": 85.4,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 18, "unit": "ml", "category": "nutrisi" },
+      { "id": "arang_sekam", "name": "Arang sekam", "amountPerPlant": 45, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B1M0",
+    "nutrientCode": "B1",
+    "nutrientName": "AB Mix 75% + Bio-slurry 25%",
+    "mediaCode": "M0",
+    "mediaName": "Rockwool",
+    "label": "AB Mix 75% + Bio-slurry 25% + Rockwool",
+    "heightCm": 24.1,
+    "leafCount": 11.1,
+    "rootLengthCm": 19.8,
+    "freshWeightG": 93.2,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 13.5, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 12, "unit": "ml", "category": "nutrisi" },
+      { "id": "rockwool", "name": "Rockwool dadu", "amountPerPlant": 1, "unit": "potong", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B1M1",
+    "nutrientCode": "B1",
+    "nutrientName": "AB Mix 75% + Bio-slurry 25%",
+    "mediaCode": "M1",
+    "mediaName": "Akar pakis + hidroton",
+    "label": "AB Mix 75% + Bio-slurry 25% + Akar pakis & hidroton",
+    "heightCm": 22.9,
+    "leafCount": 10.6,
+    "rootLengthCm": 21.1,
+    "freshWeightG": 88.7,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 13.5, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 12, "unit": "ml", "category": "nutrisi" },
+      { "id": "pakis", "name": "Akar pakis cacah", "amountPerPlant": 15, "unit": "gram", "category": "media" },
+      { "id": "hidroton", "name": "Hidroton", "amountPerPlant": 35, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B1M2",
+    "nutrientCode": "B1",
+    "nutrientName": "AB Mix 75% + Bio-slurry 25%",
+    "mediaCode": "M2",
+    "mediaName": "Arang sekam",
+    "label": "AB Mix 75% + Bio-slurry 25% + Arang sekam",
+    "heightCm": 22.1,
+    "leafCount": 10.0,
+    "rootLengthCm": 18.9,
+    "freshWeightG": 83.0,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 13.5, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 12, "unit": "ml", "category": "nutrisi" },
+      { "id": "arang_sekam", "name": "Arang sekam", "amountPerPlant": 45, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B2M0",
+    "nutrientCode": "B2",
+    "nutrientName": "AB Mix 50% + Bio-slurry 50%",
+    "mediaCode": "M0",
+    "mediaName": "Rockwool",
+    "label": "AB Mix 50% + Bio-slurry 50% + Rockwool",
+    "heightCm": 21.8,
+    "leafCount": 9.8,
+    "rootLengthCm": 17.5,
+    "freshWeightG": 79.4,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 9, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 24, "unit": "ml", "category": "nutrisi" },
+      { "id": "rockwool", "name": "Rockwool dadu", "amountPerPlant": 1, "unit": "potong", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B2M1",
+    "nutrientCode": "B2",
+    "nutrientName": "AB Mix 50% + Bio-slurry 50%",
+    "mediaCode": "M1",
+    "mediaName": "Akar pakis + hidroton",
+    "label": "AB Mix 50% + Bio-slurry 50% + Akar pakis & hidroton",
+    "heightCm": 21.0,
+    "leafCount": 9.4,
+    "rootLengthCm": 18.2,
+    "freshWeightG": 76.2,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 9, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 24, "unit": "ml", "category": "nutrisi" },
+      { "id": "pakis", "name": "Akar pakis cacah", "amountPerPlant": 15, "unit": "gram", "category": "media" },
+      { "id": "hidroton", "name": "Hidroton", "amountPerPlant": 35, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B2M2",
+    "nutrientCode": "B2",
+    "nutrientName": "AB Mix 50% + Bio-slurry 50%",
+    "mediaCode": "M2",
+    "mediaName": "Arang sekam",
+    "label": "AB Mix 50% + Bio-slurry 50% + Arang sekam",
+    "heightCm": 20.6,
+    "leafCount": 9.2,
+    "rootLengthCm": 17.1,
+    "freshWeightG": 74.8,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 9, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 24, "unit": "ml", "category": "nutrisi" },
+      { "id": "arang_sekam", "name": "Arang sekam", "amountPerPlant": 45, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B3M0",
+    "nutrientCode": "B3",
+    "nutrientName": "AB Mix 25% + Bio-slurry 75%",
+    "mediaCode": "M0",
+    "mediaName": "Rockwool",
+    "label": "AB Mix 25% + Bio-slurry 75% + Rockwool",
+    "heightCm": 19.4,
+    "leafCount": 8.6,
+    "rootLengthCm": 15.8,
+    "freshWeightG": 65.5,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 4.5, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 36, "unit": "ml", "category": "nutrisi" },
+      { "id": "rockwool", "name": "Rockwool dadu", "amountPerPlant": 1, "unit": "potong", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B3M1",
+    "nutrientCode": "B3",
+    "nutrientName": "AB Mix 25% + Bio-slurry 75%",
+    "mediaCode": "M1",
+    "mediaName": "Akar pakis + hidroton",
+    "label": "AB Mix 25% + Bio-slurry 75% + Akar pakis & hidroton",
+    "heightCm": 18.8,
+    "leafCount": 8.2,
+    "rootLengthCm": 16.4,
+    "freshWeightG": 62.1,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 4.5, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 36, "unit": "ml", "category": "nutrisi" },
+      { "id": "pakis", "name": "Akar pakis cacah", "amountPerPlant": 15, "unit": "gram", "category": "media" },
+      { "id": "hidroton", "name": "Hidroton", "amountPerPlant": 35, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  },
+  {
+    "id": "B3M2",
+    "nutrientCode": "B3",
+    "nutrientName": "AB Mix 25% + Bio-slurry 75%",
+    "mediaCode": "M2",
+    "mediaName": "Arang sekam",
+    "label": "AB Mix 25% + Bio-slurry 75% + Arang sekam",
+    "heightCm": 18.2,
+    "leafCount": 7.9,
+    "rootLengthCm": 15.1,
+    "freshWeightG": 58.9,
+    "materials": [
+      { "id": "ab_mix", "name": "Nutrisi AB Mix (pekatan A+B)", "amountPerPlant": 4.5, "unit": "ml", "category": "nutrisi" },
+      { "id": "bio_slurry", "name": "Pupuk cair bio-slurry", "amountPerPlant": 36, "unit": "ml", "category": "nutrisi" },
+      { "id": "arang_sekam", "name": "Arang sekam", "amountPerPlant": 45, "unit": "gram", "category": "media" },
+      { "id": "wick_flanel", "name": "Sumbu kain flanel", "amountPerPlant": 20, "unit": "cm", "category": "perlengkapan" }
+    ],
+    "isDummy": true
+  }
+]

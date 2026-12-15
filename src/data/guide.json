@@ -1,0 +1,125 @@
+{
+  "sections": [
+    {
+      "id": "perakitan",
+      "title": "Perakitan Sistem Wick",
+      "summary": "Cara merakit bak nutrisi, netpot, dan sumbu kain flanel agar larutan naik merata ke akar.",
+      "steps": [
+        "Siapkan wadah penampung larutan (baki atau botol bekas) yang tidak tembus cahaya agar lumut tidak mudah tumbuh.",
+        "Buat lubang pada tutup wadah sesuai ukuran netpot atau gelas plastik berlubang.",
+        "Potong kain flanel lebar 2 cm dan panjang sekitar 20 cm, lalu masukkan melalui lubang bawah netpot hingga menyentuh dasar bak.",
+        "Isi netpot dengan media tanam pilihan (rockwool, pakis + hidroton, atau arang sekam) dan pastikan sumbu bersentuhan dengan media."
+      ],
+      "tips": "Pastikan tinggi larutan tidak merendam seluruh netpot; sisakan celah udara 1-2 cm agar akar bisa bernapas.",
+      "isDummy": true
+    },
+    {
+      "id": "takaran",
+      "title": "Takaran Larutan Nutrisi",
+      "summary": "Panduan mencampur AB Mix dan bio-slurry sesuai umur sawi samhong (1-28 HST).",
+      "steps": [
+        "Minggu 1 (1-7 HST): Gunakan larutan ringan sekitar 500-600 ppm atau setengah takaran penuh.",
+        "Minggu 2 (8-14 HST): Naikkan kepekatan secara bertahap menjadi 700-900 ppm.",
+        "Minggu 3-4 (15-28 HST): Gunakan takaran penuh 900-1100 ppm agar daun melebar dan bobot basah optimal.",
+        "Jika memakai bio-slurry, aduk rata terlebih dahulu dan saring ampas kasarnya agar tidak menyumbat sumbu flanel."
+      ],
+      "tips": "Selalu encerkan pekatan A dan pekatan B ke dalam air secara terpisah sebelum dicampur dalam bak.",
+      "isDummy": true
+    },
+    {
+      "id": "perawatan",
+      "title": "Perawatan Harian",
+      "summary": "Langkah rutin menjaga tinggi air, cahaya matahari, dan kebersihan bak wick.",
+      "steps": [
+        "Cek ketinggian larutan setiap pagi; tambahkan air atau larutan baru jika menyusut di bawah ujung sumbu.",
+        "Tempatkan instalasi di area yang mendapat sinar matahari pagi 4-6 jam per hari.",
+        "Amati warna daun: jika pucat, periksa kepekatan nutrisi; jika layu siang hari, cek apakah sumbu masih basah.",
+        "Kuras dan bersihkan bak setiap 10-14 hari sekali untuk mencegah endapan garam atau lumut."
+      ],
+      "tips": "Sawi samhong menyukai sirkulasi udara yang baik; hindari meletakkan wadah terlalu rapat di sudut tertutup.",
+      "isDummy": true
+    },
+    {
+      "id": "panen",
+      "title": "Panen Hari ke-28",
+      "summary": "Ciri sawi samhong siap panen dan cara memanen agar tetap segar.",
+      "steps": [
+        "Sawi samhong siap panen pada umur 28 hari setelah tanam (HST) dengan 8-12 helai daun segar.",
+        "Panen sebaiknya dilakukan pagi hari sebelum matahari terik agar kadar air daun masih tinggi.",
+        "Angkat tanaman beserta akarnya dari netpot, bersihkan sisa media yang menempel, lalu timbang bobot basah bersih.",
+        "Cuci dengan air bersih mengalir jika langsung dikonsumsi atau simpan bagian akar sedikit lembap."
+      ],
+      "tips": "Catat hasil bobot basah bersih untuk dibandingkan dengan target estimasi panen di aplikasi.",
+      "isDummy": true
+    }
+  ],
+  "dailySchedule": [
+    {
+      "dayStart": 1,
+      "dayEnd": 3,
+      "phase": "Adaptasi Pindah Tanam",
+      "tasks": [
+        { "id": "cek-sumbu", "label": "Pastikan sumbu flanel basah menyentuh larutan" },
+        { "id": "teduh-awal", "label": "Beri cahaya pagi lembut (hindari terik siang)" }
+      ],
+      "farmerMessage": "Bibit baru pindah butuh waktu beradaptasi. Pastikan sumbunya selalu basah ya!",
+      "isDummy": true
+    },
+    {
+      "dayStart": 4,
+      "dayEnd": 7,
+      "phase": "Pertumbuhan Awal (Minggu 1)",
+      "tasks": [
+        { "id": "cek-air", "label": "Cek tinggi larutan di bak penampung" },
+        { "id": "cek-daun-m1", "label": "Amati tumbuhnya daun sejati baru" }
+      ],
+      "farmerMessage": "Daun sejati mulai muncul! Jaga tinggi air agar akar muda terus terdorong tumbuh.",
+      "isDummy": true
+    },
+    {
+      "dayStart": 8,
+      "dayEnd": 14,
+      "phase": "Fase Vegetatif Aktif (Minggu 2)",
+      "tasks": [
+        { "id": "tambah-nutrisi-m2", "label": "Naikkan takaran larutan nutrisi ke level sedang" },
+        { "id": "cek-lumut", "label": "Periksa dinding bak dari lumut atau endapan" }
+      ],
+      "farmerMessage": "Minggu kedua sawi mulai ngebut! Jangan lupa tambah takaran nutrisinya.",
+      "isDummy": true
+    },
+    {
+      "dayStart": 15,
+      "dayEnd": 21,
+      "phase": "Pembesaran Daun (Minggu 3)",
+      "tasks": [
+        { "id": "kuras-bak", "label": "Ganti/segarkan larutan nutrisi di bak" },
+        { "id": "cek-hama", "label": "Cek bagian bawah daun dari kutu atau ulat" }
+      ],
+      "farmerMessage": "Daun makin lebar! Segarkan larutan di bak supaya akar tetap sehat dan putih.",
+      "isDummy": true
+    },
+    {
+      "dayStart": 22,
+      "dayEnd": 27,
+      "phase": "Pematangan Bobot (Minggu 4)",
+      "tasks": [
+        { "id": "cek-air-m4", "label": "Pastikan larutan tidak kehabisan (serapan air tinggi)" },
+        { "id": "siap-panen", "label": "Pantau kekokohan batang dan kerenyahan daun" }
+      ],
+      "farmerMessage": "Sebentar lagi panen! Tanaman lagi rakus minum, cek air setiap pagi ya.",
+      "isDummy": true
+    },
+    {
+      "dayStart": 28,
+      "dayEnd": 28,
+      "phase": "Hari Panen!",
+      "tasks": [
+        { "id": "panen-pagi", "label": "Panen sawi samhong di pagi hari" },
+        { "id": "timbang-hasil", "label": "Timbang bobot basah bersih hasil panen" }
+      ],
+      "farmerMessage": "Selamat! Hari ke-28 tiba. Waktunya panen sawi samhong segar!",
+      "isDummy": true
+    }
+  ],
+  "isDummy": true
+}
