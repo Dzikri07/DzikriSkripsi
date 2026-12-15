@@ -1,11 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import anime from 'animejs';
+import { BellIcon } from './components/Icons';
+import { NotificationCenter } from './components/NotificationCenter';
 import alternativesJson from './data/alternatives.json';
 import guideJson from './data/guide.json';
 import regionsJson from './data/regions.json';
 import sellersJson from './data/sellers.json';
 import weightsJson from './data/weights.json';
 import { prefersReducedMotion } from './lib/motion';
+import {
+  evaluateTasksAndNotifications,
+  makeTaskKey,
+} from './lib/notifications';
 import { clearProgress, loadProgress, saveProgress } from './lib/storage';
 import { ChoiceScreen } from './screens/ChoiceScreen';
 import { DetailsScreen } from './screens/DetailsScreen';
@@ -23,6 +29,7 @@ import type {
   RegionRecord,
   SellerRecord,
   SelectionMode,
+  SmartNotification,
   WeightProfile,
   WeightProfileKey,
 } from './types';
@@ -65,8 +72,22 @@ export function App() {
   const [plantCount, setPlantCount] = useState<number>(
     () => savedProgress?.plantCount ?? 6
   );
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [focusRequest, setFocusRequest] = useState<{
+    day: number;
+    taskId: string;
+    nonce: number;
+  } | null>(null);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const evaluation = useMemo(() => {
+    if (!savedProgress) return null;
+    return evaluateTasksAndNotifications({
+      progress: savedProgress,
+      guide,
+    });
+  }, [savedProgress]);
 
   // Dengarkan perubahan URL/hash untuk halaman tersembunyi /rincian
   useEffect(() => {
@@ -131,13 +152,17 @@ export function App() {
       mode,
       regionId: activeRegion.id,
       completedTasksByDay: {},
+      readNotificationIds: [],
+      skippedTasksByKey: {},
+      completionHistory: [],
+      simulationOffsetHours: 0,
     };
     saveProgress(newProgress);
     setSavedProgress(newProgress);
     setStep('tracker');
   };
 
-  const handleToggleTask = (day: number, taskId: string) => {
+  const handleToggleTask = (day: number, taskId: string, taskLabel?: string) => {
     if (!savedProgress) return;
     const prev = savedProgress.completedTasksByDay[day] ?? [];
     const exists = prev.includes(taskId);
@@ -145,12 +170,149 @@ export function App() {
       ? prev.filter((id) => id !== taskId)
       : [...prev, taskId];
 
+    const key = makeTaskKey(day, taskId);
+    const nextSkipped = { ...(savedProgress.skippedTasksByKey ?? {}) };
+    if (!exists && nextSkipped[key]) {
+      delete nextSkipped[key];
+    }
+
+    const prevHistory = savedProgress.completionHistory ?? [];
+    let nextHistory = prevHistory;
+    if (exists) {
+      nextHistory = prevHistory.filter((h) => h.key !== key);
+    } else {
+      const evaluated = evaluation?.tasks.find((t) => t.key === key);
+      const completedAtIso = (
+        evaluation?.simulatedNow ?? new Date()
+      ).toISOString();
+      nextHistory = [
+        {
+          key,
+          day,
+          taskId,
+          taskLabel: taskLabel ?? evaluated?.taskLabel ?? taskId,
+          completedAtIso,
+          delayHours: Number((evaluated?.delayHours ?? 0).toFixed(1)),
+        },
+        ...prevHistory.filter((h) => h.key !== key),
+      ];
+    }
+
     const updated: PlantProgressState = {
       ...savedProgress,
       completedTasksByDay: {
         ...savedProgress.completedTasksByDay,
         [day]: nextDayTasks,
       },
+      skippedTasksByKey: nextSkipped,
+      completionHistory: nextHistory,
+    };
+    saveProgress(updated);
+    setSavedProgress(updated);
+  };
+
+  const handleSkipTask = (
+    day: number,
+    taskId: string,
+    taskLabel: string,
+    reason: string
+  ) => {
+    if (!savedProgress) return;
+    const key = makeTaskKey(day, taskId);
+    const trimmed = reason.trim() || 'Dilewati oleh pengguna';
+    const nextCompleted = (savedProgress.completedTasksByDay[day] ?? []).filter(
+      (id) => id !== taskId
+    );
+    const updated: PlantProgressState = {
+      ...savedProgress,
+      completedTasksByDay: {
+        ...savedProgress.completedTasksByDay,
+        [day]: nextCompleted,
+      },
+      skippedTasksByKey: {
+        ...(savedProgress.skippedTasksByKey ?? {}),
+        [key]: {
+          key,
+          day,
+          taskId,
+          taskLabel,
+          reason: trimmed,
+          skippedAtIso: (evaluation?.simulatedNow ?? new Date()).toISOString(),
+        },
+      },
+    };
+    saveProgress(updated);
+    setSavedProgress(updated);
+  };
+
+  const handleUnskipTask = (day: number, taskId: string) => {
+    if (!savedProgress) return;
+    const key = makeTaskKey(day, taskId);
+    const nextSkipped = { ...(savedProgress.skippedTasksByKey ?? {}) };
+    delete nextSkipped[key];
+    const updated: PlantProgressState = {
+      ...savedProgress,
+      skippedTasksByKey: nextSkipped,
+    };
+    saveProgress(updated);
+    setSavedProgress(updated);
+  };
+
+  const handleMarkNotificationRead = (notifId: string) => {
+    if (!savedProgress) return;
+    const prev = savedProgress.readNotificationIds ?? [];
+    if (prev.includes(notifId)) return;
+    const updated: PlantProgressState = {
+      ...savedProgress,
+      readNotificationIds: [...prev, notifId],
+    };
+    saveProgress(updated);
+    setSavedProgress(updated);
+  };
+
+  const handleMarkAllNotificationsRead = () => {
+    if (!savedProgress || !evaluation) return;
+    const merged = Array.from(
+      new Set([
+        ...(savedProgress.readNotificationIds ?? []),
+        ...evaluation.notifications.map((n) => n.id),
+      ])
+    );
+    const updated: PlantProgressState = {
+      ...savedProgress,
+      readNotificationIds: merged,
+    };
+    saveProgress(updated);
+    setSavedProgress(updated);
+  };
+
+  const handleOpenTaskFromNotification = (notif: SmartNotification) => {
+    handleMarkNotificationRead(notif.id);
+    setIsNotifOpen(false);
+    setStep('tracker');
+    setFocusRequest({
+      day: notif.day,
+      taskId: notif.taskId,
+      nonce: Date.now(),
+    });
+  };
+
+  const handleShiftSimulationHours = (deltaHours: number) => {
+    if (!savedProgress) return;
+    const current = savedProgress.simulationOffsetHours ?? 0;
+    const updated: PlantProgressState = {
+      ...savedProgress,
+      simulationOffsetHours: Math.max(0, current + deltaHours),
+    };
+    saveProgress(updated);
+    setSavedProgress(updated);
+  };
+
+  const handleResetSimulationTime = () => {
+    if (!savedProgress) return;
+    const updated: PlantProgressState = {
+      ...savedProgress,
+      simulationOffsetHours: 0,
     };
     saveProgress(updated);
     setSavedProgress(updated);
@@ -159,6 +321,8 @@ export function App() {
   const handleReset = () => {
     clearProgress();
     setSavedProgress(null);
+    setIsNotifOpen(false);
+    setFocusRequest(null);
     setIntroPose('wave');
     setStep('intro');
   };
@@ -175,28 +339,48 @@ export function App() {
   const stepNumber =
     step === 'choice' ? 1 : step === 'result' ? 2 : step === 'quantity' ? 3 : 0;
 
+  const showTopNav =
+    !showDetails && (stepNumber > 0 || (step === 'tracker' && savedProgress));
+
   return (
     <div className="app-shell">
-      {!showDetails && stepNumber > 0 && (
+      {showTopNav && (
         <header className="top-nav">
           <div className="top-nav__brand">
             <span className="top-nav__dot" aria-hidden="true" />
             <span>Petani Sawi</span>
           </div>
-          <div className="step-pills" aria-label={`Langkah ${stepNumber} dari 3`}>
-            {[1, 2, 3].map((n) => (
-              <span
-                key={n}
-                className={`step-pill ${
-                  n === stepNumber
-                    ? 'step-pill--active'
-                    : n < stepNumber
-                    ? 'step-pill--done'
-                    : ''
-                }`}
-              />
-            ))}
-          </div>
+
+          {stepNumber > 0 ? (
+            <div className="step-pills" aria-label={`Langkah ${stepNumber} dari 3`}>
+              {[1, 2, 3].map((n) => (
+                <span
+                  key={n}
+                  className={`step-pill ${
+                    n === stepNumber
+                      ? 'step-pill--active'
+                      : n < stepNumber
+                      ? 'step-pill--done'
+                      : ''
+                  }`}
+                />
+              ))}
+            </div>
+          ) : (
+            evaluation && (
+              <button
+                type="button"
+                className="bell-btn"
+                onClick={() => setIsNotifOpen(true)}
+                aria-label={`Buka notifikasi (${evaluation.unreadCount} belum dibaca)`}
+              >
+                <BellIcon size={21} />
+                {evaluation.unreadCount > 0 && (
+                  <span className="bell-badge">{evaluation.unreadCount}</span>
+                )}
+              </button>
+            )
+          )}
         </header>
       )}
 
@@ -245,20 +429,39 @@ export function App() {
             onBack={() => setStep('quantity')}
           />
         ) : (
-          savedProgress && (
+          savedProgress && evaluation && (
             <TrackerScreen
               progress={savedProgress}
+              evaluation={evaluation}
+              focusRequest={focusRequest}
               combination={
                 alternatives.find((a) => a.id === savedProgress.combinationId) ??
                 activeCombination
               }
               guide={guide}
               onToggleTask={handleToggleTask}
+              onSkipTask={handleSkipTask}
+              onUnskipTask={handleUnskipTask}
+              onShiftSimulationHours={handleShiftSimulationHours}
+              onResetSimulationTime={handleResetSimulationTime}
               onReset={handleReset}
             />
           )
         )}
       </main>
+
+      {evaluation && (
+        <NotificationCenter
+          isOpen={isNotifOpen}
+          notifications={evaluation.notifications}
+          unreadCount={evaluation.unreadCount}
+          simulatedTimeLabel={evaluation.simulatedTimeLabel}
+          onClose={() => setIsNotifOpen(false)}
+          onOpenTask={handleOpenTaskFromNotification}
+          onMarkRead={handleMarkNotificationRead}
+          onMarkAllRead={handleMarkAllNotificationsRead}
+        />
+      )}
     </div>
   );
 }

@@ -55,3 +55,103 @@ export function LeafBadgeIcon({ size = 24 }: { size?: number }) {
     </svg>
   );
 }
+
+export function BellIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    </svg>
+  );
+}
+
+export function CareTypeIcon({
+  type,
+  size = 18,
+}: {
+  type: 'nutrisi' | 'air' | 'kebersihan' | 'hama' | 'cahaya' | 'panen';
+  size?: number;
+}) {
+  if (type === 'air') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 2.5C12 2.5 6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 2.5 12 2.5z"
+          fill="#0ea5e9"
+        />
+      </svg>
+    );
+  }
+  if (type === 'nutrisi') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M9 3h6v3l3 5v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8l3-5V3z"
+          fill="#22c55e"
+        />
+        <rect x="8" y="2" width="8" height="2.5" rx="1" fill="#15803d" />
+      </svg>
+    );
+  }
+  if (type === 'kebersihan') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="#06b6d4" opacity="0.2" />
+        <path
+          d="M8 14l4-8 4 8H8z"
+          fill="#0284c7"
+        />
+      </svg>
+    );
+  }
+  if (type === 'hama') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="#f59e0b" opacity="0.22" />
+        <path
+          d="M12 7v5m0 4h.01"
+          stroke="#d97706"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+  if (type === 'panen') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M4 10h16l-2 9H6l-2-9z"
+          fill="#eab308"
+        />
+        <path
+          d="M8 10V7a4 4 0 0 1 8 0v3"
+          fill="none"
+          stroke="#a16207"
+          strokeWidth="2"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" fill="#eab308" />
+      <path
+        d="M12 2v2m0 16v2M2 12h2m16 0h2"
+        stroke="#eab308"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

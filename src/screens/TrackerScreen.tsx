@@ -1,37 +1,87 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Farmer } from '../components/Farmer';
-import { LeafBadgeIcon } from '../components/Icons';
+import { CareTypeIcon, LeafBadgeIcon } from '../components/Icons';
 import { SawiGrowthStage } from '../components/SawiGrowthStage';
 import { SpeechBubble } from '../components/SpeechBubble';
-import { formatNumber, getCurrentPlantDay } from '../lib/format';
+import { formatNumber } from '../lib/format';
+import {
+  formatJakartaTime,
+  inferCareMeta,
+  makeTaskKey,
+  type NotificationEvaluation,
+} from '../lib/notifications';
 import type {
   AlternativeRecord,
   FarmerPose,
   GuideData,
   GuideSection,
   PlantProgressState,
+  TaskUrgency,
 } from '../types';
 
 interface TrackerScreenProps {
   progress: PlantProgressState;
+  evaluation: NotificationEvaluation;
+  focusRequest: { day: number; taskId: string; nonce: number } | null;
   combination: AlternativeRecord;
   guide: GuideData;
-  onToggleTask: (day: number, taskId: string) => void;
+  onToggleTask: (day: number, taskId: string, taskLabel?: string) => void;
+  onSkipTask: (
+    day: number,
+    taskId: string,
+    taskLabel: string,
+    reason: string
+  ) => void;
+  onUnskipTask: (day: number, taskId: string) => void;
+  onShiftSimulationHours: (deltaHours: number) => void;
+  onResetSimulationTime: () => void;
   onReset: () => void;
 }
 
+const URGENCY_LABELS: Record<TaskUrgency, string> = {
+  upcoming: 'Akan Datang',
+  due: 'Hari Ini',
+  overdue: 'Terlambat',
+  critical: 'Kritis >24j',
+  completed: 'Selesai',
+  skipped: 'Dilewati',
+};
+
 export function TrackerScreen({
   progress,
+  evaluation,
+  focusRequest,
   combination,
   guide,
   onToggleTask,
+  onSkipTask,
+  onUnskipTask,
+  onShiftSimulationHours,
+  onResetSimulationTime,
   onReset,
 }: TrackerScreenProps) {
-  const realDay = getCurrentPlantDay(progress.startDateIso);
+  const realDay = evaluation.currentHst;
   const [selectedDay, setSelectedDay] = useState(realDay);
   const [activeTab, setActiveTab] = useState<'progres' | 'panduan'>('progres');
   const [activeGuideId, setActiveGuideId] =
     useState<GuideSection['id']>('perakitan');
+  const [highlightedTaskKey, setHighlightedTaskKey] = useState<string | null>(
+    null
+  );
+  const [skippingTaskKey, setSkippingTaskKey] = useState<string | null>(null);
+  const [skipReasonInput, setSkipReasonInput] = useState('');
+  const [showSimPanel, setShowSimPanel] = useState(false);
+
+  // Sinkronkan ketika user mengklik "Buka Task" dari Notification Center
+  useEffect(() => {
+    if (!focusRequest) return;
+    setActiveTab('progres');
+    setSelectedDay(focusRequest.day);
+    const key = makeTaskKey(focusRequest.day, focusRequest.taskId);
+    setHighlightedTaskKey(key);
+    const t = window.setTimeout(() => setHighlightedTaskKey(null), 3200);
+    return () => window.clearTimeout(t);
+  }, [focusRequest]);
 
   const scheduleForDay = useMemo(() => {
     return (
@@ -42,20 +92,34 @@ export function TrackerScreen({
   }, [guide.dailySchedule, selectedDay]);
 
   const completedToday = progress.completedTasksByDay[selectedDay] ?? [];
+  const skippedMap = progress.skippedTasksByKey ?? {};
+
   const allDoneToday =
     scheduleForDay.tasks.length > 0 &&
-    scheduleForDay.tasks.every((t) => completedToday.includes(t.id));
+    scheduleForDay.tasks.every(
+      (t) =>
+        completedToday.includes(t.id) ||
+        Boolean(skippedMap[makeTaskKey(selectedDay, t.id)])
+    );
+
+  const hasCriticalOrOverdue = evaluation.notifications.some(
+    (n) => n.urgency === 'critical' || n.urgency === 'overdue'
+  );
 
   const farmerPose: FarmerPose = allDoneToday
     ? selectedDay === 28
       ? 'glow'
       : 'laugh'
+    : hasCriticalOrOverdue
+    ? 'ready'
     : 'wave';
 
   const farmerMessage = allDoneToday
     ? selectedDay === 28
       ? 'Hore! Semua tugas panen hari ke-28 beres. Selamat menikmati sawi segar!'
       : 'Mantap! Semua tugas hari ini sudah selesai. Sawi makin sehat!'
+    : hasCriticalOrOverdue
+    ? 'Ada tugas perawatan yang lewat jadwal nih! Cek notifikasi atau daftar tugas ya.'
     : scheduleForDay.farmerMessage;
 
   const activeGuide =
@@ -115,6 +179,10 @@ export function TrackerScreen({
     return null;
   }, [selectedDay, combination.heightCm, combination.freshWeightG]);
 
+  const offsetHours = progress.simulationOffsetHours ?? 0;
+  const completionHistory = progress.completionHistory ?? [];
+  const skippedList = Object.values(skippedMap);
+
   return (
     <section className="screen">
       <div className="tracker-header">
@@ -125,12 +193,69 @@ export function TrackerScreen({
           </span>
           <h1 className="page-heading">Perkembangan Tanaman</h1>
           <p className="helper-text">
-            {progress.plantCount} tanaman • Hari ke-{realDay} dari 28 HST
+            {progress.plantCount} tanaman • HST ke-{realDay} dari 28
           </p>
         </div>
         <button type="button" className="btn btn--danger-outline" onClick={onReset}>
           Mulai ulang
         </button>
+      </div>
+
+      {/* Kontrol Simulasi Waktu Prototype (Demo) */}
+      <div className="sim-bar">
+        <button
+          type="button"
+          className="sim-bar__toggle"
+          onClick={() => setShowSimPanel((v) => !v)}
+          aria-expanded={showSimPanel}
+        >
+          <span>
+            Simulasi Waktu: <strong>{evaluation.simulatedTimeLabel}</strong>
+            {offsetHours > 0 ? ` (+${offsetHours} jam)` : ''}
+          </span>
+          <span className="sim-bar__pill">
+            {showSimPanel ? 'Tutup' : 'Atur Waktu'}
+          </span>
+        </button>
+
+        {showSimPanel && (
+          <div className="sim-bar__controls">
+            <p className="helper-text" style={{ marginTop: 0, marginBottom: 8 }}>
+              Kontrol demo untuk menguji notifikasi bertingkat (tidak mengubah jam perangkat):
+            </p>
+            <div className="sim-btn-row">
+              <button
+                type="button"
+                className="pill-btn"
+                onClick={() => onShiftSimulationHours(1)}
+              >
+                +1 Jam
+              </button>
+              <button
+                type="button"
+                className="pill-btn"
+                onClick={() => onShiftSimulationHours(24)}
+              >
+                +24 Jam
+              </button>
+              <button
+                type="button"
+                className="pill-btn"
+                onClick={() => onShiftSimulationHours(48)}
+              >
+                +48 Jam
+              </button>
+              <button
+                type="button"
+                className="pill-btn pill-btn--reset"
+                onClick={onResetSimulationTime}
+                disabled={offsetHours === 0}
+              >
+                Normal
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="farmer-dialogue">
@@ -274,22 +399,177 @@ export function TrackerScreen({
 
             <ul className="task-list">
               {scheduleForDay.tasks.map((task) => {
+                const key = makeTaskKey(selectedDay, task.id);
                 const checked = completedToday.includes(task.id);
+                const skipped = skippedMap[key];
+                const evalTask = evaluation.tasks.find((t) => t.key === key);
+                const careMeta = inferCareMeta(task.id, task.label);
+                const urgency: TaskUrgency = checked
+                  ? 'completed'
+                  : skipped
+                  ? 'skipped'
+                  : evalTask?.urgency ??
+                    (selectedDay > realDay ? 'upcoming' : 'due');
+
+                const isHighlighted = highlightedTaskKey === key;
+                const isSkippingThis = skippingTaskKey === key;
+
                 return (
                   <li key={task.id}>
-                    <label className={`task-item ${checked ? 'task-item--done' : ''}`}>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => onToggleTask(selectedDay, task.id)}
-                      />
-                      <span>{task.label}</span>
-                    </label>
+                    <div
+                      className={[
+                        'task-card',
+                        checked ? 'task-card--completed' : '',
+                        skipped ? 'task-card--skipped' : '',
+                        isHighlighted ? 'task-card--highlight' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                    >
+                      <div className="task-card__top">
+                        <label className="task-card__check">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              onToggleTask(selectedDay, task.id, task.label)
+                            }
+                          />
+                          <span className="task-card__icon">
+                            <CareTypeIcon type={careMeta.careType} size={17} />
+                          </span>
+                          <span
+                            className={`task-card__label ${
+                              checked ? 'task-card__label--done' : ''
+                            }`}
+                          >
+                            {task.label}
+                          </span>
+                        </label>
+                        <span className={`urgency-badge urgency-badge--${urgency}`}>
+                          {URGENCY_LABELS[urgency]}
+                        </span>
+                      </div>
+
+                      {!checked && !skipped && evalTask && evalTask.delayHours >= 1 && (
+                        <p className="task-delay-note">
+                          Durasi keterlambatan: <strong>{evalTask.delayLabel}</strong>
+                        </p>
+                      )}
+
+                      {skipped && (
+                        <div className="task-skip-info">
+                          <span>Alasan dilewati: {skipped.reason}</span>
+                          <button
+                            type="button"
+                            className="link-btn"
+                            onClick={() => onUnskipTask(selectedDay, task.id)}
+                          >
+                            Batalkan lewati
+                          </button>
+                        </div>
+                      )}
+
+                      {!checked && !skipped && !isSkippingThis && (
+                        <div className="task-card__footer">
+                          <button
+                            type="button"
+                            className="link-btn"
+                            onClick={() => {
+                              setSkippingTaskKey(key);
+                              setSkipReasonInput('');
+                            }}
+                          >
+                            Lewati dengan alasan
+                          </button>
+                        </div>
+                      )}
+
+                      {isSkippingThis && (
+                        <form
+                          className="skip-form"
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            onSkipTask(
+                              selectedDay,
+                              task.id,
+                              task.label,
+                              skipReasonInput
+                            );
+                            setSkippingTaskKey(null);
+                            setSkipReasonInput('');
+                          }}
+                        >
+                          <input
+                            type="text"
+                            className="select-input"
+                            placeholder="Alasan melewati tugas (mis. hujan/sudah dicek)"
+                            value={skipReasonInput}
+                            onChange={(e) => setSkipReasonInput(e.target.value)}
+                            required
+                          />
+                          <div className="skip-form__actions">
+                            <button
+                              type="button"
+                              className="pill-btn"
+                              onClick={() => setSkippingTaskKey(null)}
+                            >
+                              Batal
+                            </button>
+                            <button
+                              type="submit"
+                              className="pill-btn pill-btn--active"
+                            >
+                              Simpan Alasan
+                            </button>
+                          </div>
+                        </form>
+                      )}
+                    </div>
                   </li>
                 );
               })}
             </ul>
           </div>
+
+          {(completionHistory.length > 0 || skippedList.length > 0) && (
+            <div className="card">
+              <h2 className="section-title">Riwayat Penyelesaian & Dilewati</h2>
+              <ul className="history-list">
+                {completionHistory.slice(0, 6).map((item) => (
+                  <li key={item.key} className="history-item">
+                    <div>
+                      <strong>
+                        HST {item.day} • {item.taskLabel}
+                      </strong>
+                      <span>
+                        Selesai: {formatJakartaTime(new Date(item.completedAtIso))}
+                        {item.delayHours >= 1
+                          ? ` (terlambat ${item.delayHours} jam)`
+                          : ''}
+                      </span>
+                    </div>
+                    <span className="urgency-badge urgency-badge--completed">
+                      Selesai
+                    </span>
+                  </li>
+                ))}
+                {skippedList.slice(0, 4).map((item) => (
+                  <li key={item.key} className="history-item">
+                    <div>
+                      <strong>
+                        HST {item.day} • {item.taskLabel}
+                      </strong>
+                      <span>Alasan: {item.reason}</span>
+                    </div>
+                    <span className="urgency-badge urgency-badge--skipped">
+                      Dilewati
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </>
       ) : (
         <div className="card">

@@ -111,6 +111,60 @@ export type FarmerPose =
   | 'ready'
   | 'laugh';
 
+export type TaskUrgency =
+  | 'upcoming'
+  | 'due'
+  | 'overdue'
+  | 'critical'
+  | 'completed'
+  | 'skipped';
+
+export type TaskPriority = 'tinggi' | 'sedang' | 'rendah';
+
+export type TaskCareType =
+  | 'nutrisi'
+  | 'air'
+  | 'kebersihan'
+  | 'hama'
+  | 'cahaya'
+  | 'panen';
+
+export interface TaskCompletionRecord {
+  key: string;
+  day: number;
+  taskId: string;
+  taskLabel: string;
+  completedAtIso: string;
+  delayHours: number;
+}
+
+export interface SkippedTaskRecord {
+  key: string;
+  day: number;
+  taskId: string;
+  taskLabel: string;
+  reason: string;
+  skippedAtIso: string;
+}
+
+export interface SmartNotification {
+  id: string;
+  taskKey: string;
+  day: number;
+  taskId: string;
+  taskLabel: string;
+  careType: TaskCareType;
+  priority: TaskPriority;
+  phase: string;
+  urgency: 'upcoming' | 'due' | 'overdue' | 'critical';
+  scheduledAtIso: string;
+  delayHours: number;
+  delayLabel: string;
+  title: string;
+  message: string;
+  isRead: boolean;
+}
+
 export interface PlantProgressState {
   startDateIso: string;
   combinationId: CombinationId;
@@ -118,4 +172,8 @@ export interface PlantProgressState {
   mode: SelectionMode;
   regionId: string;
   completedTasksByDay: Record<number, string[]>;
+  readNotificationIds?: string[];
+  skippedTasksByKey?: Record<string, SkippedTaskRecord>;
+  completionHistory?: TaskCompletionRecord[];
+  simulationOffsetHours?: number;
 }
