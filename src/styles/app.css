@@ -29,6 +29,11 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -38,6 +43,7 @@ body {
   color: var(--ink);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -115,9 +121,15 @@ h3,
 .app-main {
   flex: 1;
   width: 100%;
-  max-width: 540px;
+  max-width: 580px;
   margin: 0 auto;
-  padding: 12px 18px 40px;
+  padding: 10px 14px calc(32px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .app-main {
+    padding: 16px 22px 44px;
+  }
 }
 
 .app-main:has(.screen--wide) {
@@ -127,40 +139,67 @@ h3,
 .screen {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .screen--intro {
   align-items: center;
   text-align: center;
-  padding-top: 22px;
-  gap: 20px;
+  padding-top: 8px;
+  gap: 14px;
 }
 
 .screen--center {
   align-items: center;
   text-align: center;
-  padding-top: 48px;
+  padding-top: 36px;
 }
 
 .hero-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
 }
 
 .farmer-stage {
   display: flex;
   justify-content: center;
-  padding: 6px 0;
+  padding: 2px 0;
+}
+
+.farmer-stage .farmer-svg {
+  width: 156px;
+  height: 156px;
+}
+
+@media (min-width: 480px) {
+  .farmer-stage .farmer-svg {
+    width: 196px;
+    height: 196px;
+  }
 }
 
 .farmer-dialogue {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.farmer-dialogue .farmer-svg {
+  width: 96px;
+  height: 96px;
+}
+
+@media (min-width: 440px) {
+  .farmer-dialogue {
+    gap: 14px;
+  }
+  .farmer-dialogue .farmer-svg {
+    width: 128px;
+    height: 128px;
+  }
 }
 
 .farmer-svg {
@@ -647,11 +686,17 @@ h3,
 
 .action-bar {
   display: flex;
+  flex-direction: column-reverse;
   gap: 10px;
 }
 
-.action-bar .btn--primary {
-  flex: 1;
+@media (min-width: 420px) {
+  .action-bar {
+    flex-direction: row;
+  }
+  .action-bar .btn--primary {
+    flex: 1;
+  }
 }
 
 /* Jumlah tanaman */
@@ -746,6 +791,12 @@ h3,
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
+}
+
+@media (min-width: 500px) {
+  .summary-cards {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
 }
 
 .summary-box {
@@ -872,24 +923,35 @@ h3,
 .path-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 7px;
+  gap: 5px;
 }
 
 .path-node {
   aspect-ratio: 1;
-  border-radius: 14px;
+  border-radius: 11px;
   border: 1.5px solid var(--border);
   border-bottom: 3px solid #cfdcd1;
   background: var(--surface);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   color: var(--ink);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
   transition: transform 0.1s ease;
+}
+
+@media (min-width: 440px) {
+  .path-grid {
+    gap: 8px;
+  }
+  .path-node {
+    border-radius: 14px;
+    font-size: 0.95rem;
+  }
 }
 
 .path-node:active {
